@@ -1,7 +1,10 @@
 package com.myapp.SuiviCredit.controller;
 
 import com.myapp.SuiviCredit.dto.CreditDto;
+import com.myapp.SuiviCredit.dto.EcheanceDto;
 import com.myapp.SuiviCredit.entities.Credit;
+import com.myapp.SuiviCredit.entities.Echeance;
+import com.myapp.SuiviCredit.repository.EcheanceRepository;
 import com.myapp.SuiviCredit.service.CreditService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +17,8 @@ import java.util.List;
 public class CreditController {
 
     private final CreditService creditService;
+    private final EcheanceRepository echeanceRepo;
+
 
     @PostMapping
     public void ajouter(@RequestBody CreditDto dto) {
@@ -25,15 +30,24 @@ public class CreditController {
         creditService.supprimerCredit(id);
     }
 
-    @PutMapping("/verifier-statut")
-    public void verifier() {
-        creditService.verifierEtMettreAJourStatut();
-    }
 
     @GetMapping("/client/{cin}")
     public List<CreditDto> getCreditsParClient(@PathVariable String cin) {
         return creditService.getCreditsByClientCin(cin);
     }
+
+    @GetMapping("/credit/{creditId}")
+    public List<EcheanceDto> getEcheancesByCredit(@PathVariable Long creditId) {
+        return creditService.getEcheancesParCreditID(creditId);
+    }
+
+    @PutMapping("echeances/{echeanceId}/payer")
+    public void payerEcheance(@PathVariable Long echeanceId) {
+        creditService.payerEcheanceEtMettreAJourStatut(echeanceId);
+    }
+
+
+
 }
 
 

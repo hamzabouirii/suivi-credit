@@ -8,6 +8,7 @@ public class CreditMapper {
 
     public static Credit toEntity(CreditDto dto, Client client, Agent agent) {
         Credit credit = new Credit();
+        credit.setId(dto.getId());
         credit.setMontant(dto.getMontant());
         credit.setDureeMois(dto.getDureeMois());
         credit.setTauxInteret(dto.getTauxInteret());
@@ -19,6 +20,7 @@ public class CreditMapper {
     }
     public static CreditDto toDto(Credit credit) {
         CreditDto dto = new CreditDto();
+        dto.setId(credit.getId());
         dto.setMontant(credit.getMontant());
         dto.setDureeMois(credit.getDureeMois());
         dto.setTauxInteret(credit.getTauxInteret());

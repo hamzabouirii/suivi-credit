@@ -2,6 +2,8 @@ package com.myapp.SuiviCredit.service;
 
 import com.myapp.SuiviCredit.dto.CreditDto;
 import com.myapp.SuiviCredit.dto.CreditMapper;
+import com.myapp.SuiviCredit.dto.EcheanceDto;
+import com.myapp.SuiviCredit.dto.EcheanceMapper;
 import com.myapp.SuiviCredit.entities.*;
 import com.myapp.SuiviCredit.enumeration.StatutCredit;
 import com.myapp.SuiviCredit.repository.*;
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -20,6 +23,7 @@ public class CreditServiceImpl implements CreditService {
     private final ClientRepository clientRepo;
     private final AgentRepository agentRepo;
     private final EcheanceRepository echeanceRepo;
+    private final EcheanceMapper echeanceMapper;
 
     @Override
     @Transactional
@@ -56,26 +60,7 @@ public class CreditServiceImpl implements CreditService {
         creditRepo.deleteById(creditId); // CascadeType.ALL dans l'entité supprime les échéances
     }
 
-    @Override
-    public void verifierEtMettreAJourStatut() {
-        for (Credit credit : creditRepo.findAll()) {
-            boolean tousPayes = credit.getEcheances().stream()
-                    .allMatch(Echeance::isPaye);
 
-            boolean enRetard = credit.getEcheances().stream()
-                    .anyMatch(e -> !e.isPaye() && e.getDatePaiement().isBefore(LocalDate.now()));
-
-            if (tousPayes) {
-                credit.setStatut(StatutCredit.TERMINE);
-            } else if (enRetard) {
-                credit.setStatut(StatutCredit.EN_RETARD);
-            } else {
-                credit.setStatut(StatutCredit.EN_COURS);
-            }
-
-            creditRepo.save(credit);
-        }
-    }
 
     @Override
     public List<CreditDto> getCreditsByClientCin(String cin) {
@@ -85,4 +70,44 @@ public class CreditServiceImpl implements CreditService {
                 .toList();
     }
 
+    @Override
+    public List<EcheanceDto> getEcheancesParCreditID(Long creditId) {
+        return echeanceRepo.findByCreditId(creditId)
+                .stream()
+                .map(echeanceMapper::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public void payerEcheanceEtMettreAJourStatut(Long echeanceId) {
+        Echeance echeance = echeanceRepo.findById(echeanceId)
+                .orElseThrow(() -> new RuntimeException("Échéance non trouvée"));
+
+        echeance.setPaye(true);
+        echeanceRepo.save(echeance);
+
+        Credit credit = echeance.getCredit(); // On récupère le crédit lié
+
+        boolean tousPayes = credit.getEcheances().stream()
+                .allMatch(Echeance::isPaye);
+
+        boolean enRetard = credit.getEcheances().stream()
+                .anyMatch(e -> !e.isPaye() && e.getDatePaiement().isBefore(LocalDate.now()));
+
+        if (tousPayes) {
+            credit.setStatut(StatutCredit.TERMINE);
+        } else if (enRetard) {
+            credit.setStatut(StatutCredit.EN_RETARD);
+        } else {
+            credit.setStatut(StatutCredit.EN_COURS);
+        }
+
+        creditRepo.save(credit);
+    }
+
+
+
+
 }
+

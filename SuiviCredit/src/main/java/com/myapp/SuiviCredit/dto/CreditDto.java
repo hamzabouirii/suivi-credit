@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 public class CreditDto {
+        private Long id;
         private Double montant;
         private int dureeMois;
         private double tauxInteret;

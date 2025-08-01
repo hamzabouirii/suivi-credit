@@ -7,6 +7,7 @@ public class ClientMapper {
     public static ClientDto toDto(Client client) {
         ClientDto dto = new ClientDto();
         dto.setId(client.getId());
+        dto.setId(client.getId());
         dto.setNom(client.getNom());
         dto.setPrenom(client.getPrenom());
         dto.setEmail(client.getEmail());
