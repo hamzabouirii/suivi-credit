@@ -18,11 +18,14 @@ import java.util.stream.Collectors;
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
+    private final KeycloakService keycloakService;
 
     @Override
     public ClientDto save(ClientDto clientDto) {
         Client client = ClientMapper.toEntity(clientDto);
+        keycloakService.createUser(clientDto.getUsername(), clientDto.getMotDePasse(), "CLIENT");
         return ClientMapper.toDto(clientRepository.save(client));
+
     }
 
     @Override

@@ -15,6 +15,7 @@ public class ClientMapper {
         dto.setAdresse(client.getAdresse());
         dto.setActif(client.isActif());
         dto.setCin(client.getCin());
+        dto.setUsername(client.getUsername());
         return dto;
     }
 
@@ -28,7 +29,7 @@ public class ClientMapper {
         client.setAdresse(dto.getAdresse());
         client.setActif(dto.getActif());
         client.setCin(dto.getCin());
-        //client.setMotDePasse("password"); // à crypter plus tard
+        client.setUsername(dto.getUsername());
         client.setRole(Role.CLIENT);
 
 

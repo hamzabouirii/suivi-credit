@@ -24,7 +24,11 @@ public class User {
     @Column(unique = true)
     private String email;
 
-    private String motDePasse;
+    // Client.java (ou User.java si Client hérite de User)
+    @Column(unique = true)
+    private String username;
+
+
 
     @Enumerated(EnumType.STRING)
     private Role role;

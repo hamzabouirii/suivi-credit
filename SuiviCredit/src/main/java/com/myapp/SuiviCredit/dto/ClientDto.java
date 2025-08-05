@@ -12,4 +12,6 @@ public class ClientDto {
     private String adresse;
     private Boolean actif;
     private String cin;
+    private String username;
+    private String motDePasse;
 }

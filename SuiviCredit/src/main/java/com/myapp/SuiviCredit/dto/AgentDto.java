@@ -11,4 +11,6 @@ public class AgentDto {
     private String agence;
     private String matricule;
     private boolean actif;
+    private String username;
+    private String motDePasse;
 }

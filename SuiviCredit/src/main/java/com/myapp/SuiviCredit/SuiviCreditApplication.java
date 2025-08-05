@@ -9,5 +9,4 @@ public class SuiviCreditApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SuiviCreditApplication.class, args);
 	}
-
 }

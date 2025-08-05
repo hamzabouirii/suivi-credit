@@ -16,10 +16,12 @@ import java.util.stream.Collectors;
 public class AgentServiceImpl implements AgentService {
 
     private final AgentRepository agentRepository;
+    private final KeycloakService keycloakService;
 
     @Override
     public AgentDto createAgent(AgentDto dto) {
         Agent agent = AgentMapper.toEntity(dto);
+        keycloakService.createUser(dto.getUsername(), dto.getMotDePasse(), "AGENT");
         return AgentMapper.toDto(agentRepository.save(agent));
     }
 

@@ -1,5 +1,6 @@
 package com.myapp.SuiviCredit.repository;
 
+import com.myapp.SuiviCredit.entities.Client;
 import com.myapp.SuiviCredit.entities.Credit;
 import com.myapp.SuiviCredit.enumeration.StatutCredit;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,6 +12,8 @@ import java.util.List;
 public interface CreditRepository extends JpaRepository<Credit, Long> {
     List<Credit> findByClientId(Long clientId);
     List<Credit> findByClientCin(String cin);
+    List<Credit> findByClient(Client client);
+
     long countByStatut(StatutCredit statut);
 
 }

@@ -14,6 +14,7 @@ public class AgentMapper {
         dto.setAgence(agent.getAgence());
         dto.setMatricule(agent.getMatricule());
         dto.setActif(agent.isActif());
+        dto.setUsername(agent.getUsername());
         return dto;
     }
 
@@ -26,6 +27,7 @@ public class AgentMapper {
         agent.setAgence(dto.getAgence());
         agent.setMatricule(dto.getMatricule());
         agent.setActif(dto.isActif());
+        agent.setUsername(dto.getUsername());
         agent.setRole(Role.AGENT);
         return agent;
     }

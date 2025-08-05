@@ -11,5 +11,8 @@ import java.util.Optional;
 public interface ClientRepository extends JpaRepository<Client, Long> {
     List<Client> findByAgentId(Long agentId);
     Optional<Client> findByCin(String cin);// pour lister les clients d’un agent
+    Optional<Client> findByUsername(String email);
+
+
 }
 

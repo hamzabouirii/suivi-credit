@@ -10,6 +10,7 @@ import com.myapp.SuiviCredit.repository.*;
 import com.myapp.SuiviCredit.util.EcheanceCalculator;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -69,6 +70,21 @@ public class CreditServiceImpl implements CreditService {
                 .map(CreditMapper::toDto)
                 .toList();
     }
+
+
+
+    @Override
+    public List<CreditDto> getCreditsByUsername(String username) {
+        Client client = clientRepo.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("Client non trouvé avec cet identifiant : " + username));
+
+        return creditRepo.findByClientCin(client.getCin())
+                .stream()
+                .map(CreditMapper::toDto)
+                .toList();
+    }
+
+
 
     @Override
     public List<EcheanceDto> getEcheancesParCreditID(Long creditId) {
